@@ -1,0 +1,165 @@
+{
+  "deployment_examples": {
+    "nextjs_app": {
+      "framework": "nextjs",
+      "repoUrl": "https://github.com/vercel/next.js.git",
+      "domain": "my-nextjs-app.com",
+      "branch": "canary",
+      "registerDomain": false,
+      "enableSSL": true,
+      "enableIsolation": true,
+      "resourceLimits": {
+        "maxMemory": "1G",
+        "maxCPU": "100",
+        "maxProcesses": 100,
+        "maxOpenFiles": 2048
+      },
+      "description": "A Next.js application with full SSR capabilities"
+    },
+    "react_spa": {
+      "framework": "react",
+      "repoUrl": "https://github.com/facebook/create-react-app.git",
+      "domain": "my-react-spa.com",
+      "branch": "main",
+      "registerDomain": false,
+      "enableSSL": true,
+      "enableIsolation": true,
+      "resourceLimits": {
+        "maxMemory": "512M",
+        "maxCPU": "50",
+        "maxProcesses": 25
+      },
+      "description": "A React SPA that builds to static files"
+    },
+    "php_laravel": {
+      "framework": "php",
+      "repoUrl": "https://github.com/laravel/laravel.git",
+      "domain": "my-laravel-app.com",
+      "branch": "main",
+      "registerDomain": false,
+      "enableSSL": true,
+      "enableIsolation": true,
+      "resourceLimits": {
+        "maxMemory": "768M",
+        "maxCPU": "75",
+        "maxProcesses": 50
+      },
+      "description": "A Laravel PHP application with Composer dependencies"
+    },
+    "static_site": {
+      "framework": "static",
+      "repoUrl": "https://github.com/user/static-website.git",
+      "domain": "my-static-site.com",
+      "branch": "main",
+      "registerDomain": false,
+      "enableSSL": true,
+      "enableIsolation": false,
+      "description": "A static HTML/CSS/JS website"
+    },
+    "with_domain_registration": {
+      "framework": "nextjs",
+      "repoUrl": "https://github.com/user/my-app.git",
+      "domain": "brand-new-domain.com",
+      "branch": "main",
+      "registerDomain": true,
+      "enableSSL": true,
+      "enableIsolation": true,
+      "registrant": {
+        "nameFirst": "John",
+        "nameLast": "Doe",
+        "email": "john@example.com",
+        "phone": "+1.1234567890",
+        "organization": "Example Corp",
+        "addressMailing": {
+          "address1": "123 Main St",
+          "city": "Anytown",
+          "state": "CA",
+          "postalCode": "12345",
+          "country": "US"
+        }
+      },
+      "description": "Deploy with automatic domain registration"
+    }
+  },
+  "resource_limit_profiles": {
+    "micro": {
+      "maxMemory": "256M",
+      "maxCPU": "25",
+      "maxProcesses": 25,
+      "maxOpenFiles": 512,
+      "description": "For small applications or testing"
+    },
+    "small": {
+      "maxMemory": "512M",
+      "maxCPU": "50",
+      "maxProcesses": 50,
+      "maxOpenFiles": 1024,
+      "description": "For small to medium applications"
+    },
+    "medium": {
+      "maxMemory": "1G",
+      "maxCPU": "100",
+      "maxProcesses": 100,
+      "maxOpenFiles": 2048,
+      "description": "For medium applications with moderate traffic"
+    },
+    "large": {
+      "maxMemory": "2G",
+      "maxCPU": "200",
+      "maxProcesses": 200,
+      "maxOpenFiles": 4096,
+      "description": "For large applications with high traffic"
+    }
+  },
+  "framework_defaults": {
+    "nextjs": {
+      "buildCommand": "npm ci && npm run build",
+      "startCommand": "npm start",
+      "defaultPort": 3000,
+      "processManager": "pm2",
+      "staticFiles": false,
+      "requiresNodejs": true
+    },
+    "react": {
+      "buildCommand": "npm ci && npm run build",
+      "outputDir": "build",
+      "staticFiles": true,
+      "requiresNodejs": false,
+      "processManager": null
+    },
+    "php": {
+      "buildCommand": "composer install --no-dev --optimize-autoloader",
+      "processManager": "php-fpm",
+      "staticFiles": false,
+      "requiresNodejs": false
+    },
+    "static": {
+      "buildCommand": null,
+      "staticFiles": true,
+      "requiresNodejs": false,
+      "processManager": null
+    }
+  },
+  "common_errors_and_solutions": {
+    "domain_not_available": {
+      "error": "Domain is not available for registration",
+      "solution": "Choose a different domain or set registerDomain to false if you already own it"
+    },
+    "ssl_certificate_failed": {
+      "error": "SSL certificate generation failed",
+      "solution": "Ensure DNS is properly configured and domain points to VPS. Check Let's Encrypt rate limits"
+    },
+    "build_failed": {
+      "error": "Application build process failed",
+      "solution": "Check if package.json has correct scripts and dependencies. Verify Node.js version compatibility"
+    },
+    "out_of_memory": {
+      "error": "Application killed due to memory limits",
+      "solution": "Increase maxMemory in resourceLimits or optimize application memory usage"
+    },
+    "port_already_in_use": {
+      "error": "Port already in use",
+      "solution": "Check if another application is using the same port. Each deployment gets a unique port automatically"
+    }
+  }
+}
